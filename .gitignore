@@ -1,8 +1,13 @@
 # macOS
 .DS_Store
 
-# local workspace data
+# local AI / IDE workspace data (never commit)
 .workbuddy/
+.trae/
+.trae-cn/
+.claude/
+.codebuddy/
+.cursor/
 
 # generated reports
 skill-consolidation-report.md
