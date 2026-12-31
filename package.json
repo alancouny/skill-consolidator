@@ -1,7 +1,7 @@
 {
   "name": "skill-consolidator",
-  "version": "2.0.0",
-  "description": "吸星大法 (Skill Consolidator) - cross-platform AI Agent skill consolidator. Scans WorkBuddy/Trae/Cursor/Claude Code/Windsurf/Cline/Continue/Roo Code/Copilot/Codex skills, detects name collisions, functional overlaps and trigger conflicts, generates cleanup reports and categorized indexes.",
+  "version": "2.1.0",
+  "description": "Read-only Agent Skills linter, conflict analyzer and trigger-collision diagnostic CLI for SKILL.md, AGENTS.md and local agent rules across Claude Code, Codex, Cursor, WorkBuddy and other agents.",
   "author": "alancouny",
   "repository": {
     "type": "git",
@@ -12,7 +12,11 @@
     "url": "https://github.com/alancouny/skill-consolidator/issues"
   },
   "license": "MIT",
+  "bin": {
+    "skill-consolidator": "./bin/skill-consolidator.mjs"
+  },
   "files": [
+    "bin/",
     "skill-consolidator/",
     "README.md",
     "README_EN.md",
@@ -20,12 +24,31 @@
   ],
   "scripts": {
     "validate": "node scripts/validate.mjs",
-    "prepublishOnly": "npm run validate",
-    "install:skills": "node skill-consolidator/scripts/install_skills.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "ensure": "npm run validate && npm run smoke && npm test",
+    "prepublishOnly": "npm run ensure",
     "pack:check": "npm pack --dry-run"
   },
-  "keywords": ["ai", "agent", "skill", "claude", "cursor", "windsurf", "cline", "trae", "workbuddy", "openclaw", "clawhub", "吸星大法"],
+  "keywords": [
+    "ai",
+    "agent",
+    "agent-skills",
+    "skill",
+    "claude-code",
+    "codex",
+    "cursor",
+    "lint",
+    "conflict-detection",
+    "supply-chain-security",
+    "workbuddy",
+    "openclaw",
+    "吸星大法"
+  ],
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
   }
 }

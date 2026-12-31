@@ -2,13 +2,12 @@ name: Validate Skill
 
 on:
   push:
-    branches: [main, master]
+    branches: ['**']
   pull_request:
-    branches: [main, master]
 
 jobs:
   validate:
-    # 主要用户为 macOS，验证同时覆盖 Linux / macOS / Windows，避免平台差异盲区
+    # Verify Linux / macOS / Windows to avoid platform-specific blind spots.
     strategy:
       fail-fast: false
       matrix:
@@ -19,10 +18,13 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: '22'
 
-      - name: Validate skill package (SKILL.md / _meta.json / package.json)
-        run: node scripts/validate.mjs
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Smoke-test scanner script
-        run: node scripts/smoke.mjs
+      - name: Validate, smoke-test and unit tests
+        run: npm run ensure
+
+      - name: Verify npm tarball contents
+        run: npm pack --dry-run
