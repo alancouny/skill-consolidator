@@ -1,6 +1,8 @@
 # 吸星大法（Skill Consolidator）
 
-> 一个用于整理、合并、优化本地 WorkBuddy / Trae / Cursor / Claude Code / Windsurf / Cline / Continue / Roo Code / Copilot / Codex 等 AI Agent skills / rules / commands 的元 skill。
+> ⚠️ **Development Preview**：当前默认只读扫描并生成冲突报告；npm 包尚在发布验证中，请先用下方「复制安装」或 `npx skills add` 方式安装。旧的 `npm run install:skills` 安装器已停用（存在破坏性覆盖风险）。
+
+> 一个用于扫描、审计、诊断本地 AI Agent skills / rules / commands 冲突的元 skill。
 
 ## 为什么需要它？
 
@@ -42,22 +44,22 @@ mkdir -p ~/.windsurf/rules/skill-consolidator
 cp skill-consolidator/SKILL.md ~/.windsurf/rules/skill-consolidator/skill-consolidator.md
 ```
 
-### 方式二：npm（可选）
-
-```bash
-npm install -g skill-consolidator
-# 安装到各 Agent 目录（手动执行，无自动副作用）
-npm run install:skills            # 默认: workbuddy, claude, cursor, trae
-npm run install:skills -- --agents claude,cursor
-npm run install:skills -- --project   # 安装到当前项目
-```
-
-### 方式三：skills.sh / ClawHub
+### 方式二：skills.sh CLI（推荐，待发布说明）
 
 ```bash
 npx skills add alancouny/skill-consolidator --skill skill-consolidator
-clawhub skill publish ./skill-consolidator
 ```
+
+### 开发预览
+
+当前版本不提供自动安装脚本；请在仓库根目录验证扫描器：
+
+```bash
+node scripts/smoke.mjs
+npm run validate
+```
+
+发布者说明（不是最终用户安装命令）：发布与版本校验流程见 `CONTRIBUTING.md`。
 
 安装完成后重启 Agent / IDE 生效。
 
