@@ -6,11 +6,10 @@
 .trae/
 .trae-cn/
 .claude/
-.codebuddy/
 .cursor/
 
-# generated reports
-skill-consolidation-report.md
+# generated reports（**/ 匹配任意目录深度，避免在子目录运行扫描器时漏掉）
+**/skill-consolidation-report.md
 
 # Logs
 logs

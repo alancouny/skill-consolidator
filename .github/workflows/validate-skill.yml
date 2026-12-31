@@ -8,7 +8,12 @@ on:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    # 主要用户为 macOS，验证同时覆盖 Linux / macOS / Windows，避免平台差异盲区
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
 
@@ -21,5 +26,6 @@ jobs:
 
       - name: Smoke-test scanner script
         run: |
+          set -euo pipefail
           node skill-consolidator/scripts/scan_skills.mjs --no-write --output /tmp/report.md >/dev/null
           echo "scanner runs OK"

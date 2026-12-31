@@ -10,7 +10,9 @@ metadata:
       anyBins: [node]
     homepage: "https://github.com/alancouny/skill-consolidator"
 compatibility:
-  agents: ["claude-code", "cursor", "codex", "windsurf", "cline", "continue", "roo-code", "trae", "copilot", "workbuddy"]
+  # 与 scan_skills.mjs 中 TARGETS 的 tool 字段（Pascal/空间命名）保持映射；
+  # kebab 形式是 npm/clawhub 生态通用，TARGETS 形式是扫描器的单一事实来源。
+  agents: ["WorkBuddy", "Trae", "Cursor", "Claude Code", "Windsurf", "Cline", "Continue", "Roo Code", "GitHub Copilot", "OpenAI Codex", "Agents", "Aider", "Augment"]
 ---
 
 # 吸星大法 · Skill Consolidator

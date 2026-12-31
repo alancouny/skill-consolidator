@@ -242,23 +242,31 @@ for (const t of TARGETS) {
       if (p) scanBase(expand(p), t, skillEntries, scope, counts);
     }
   } else if (t.type === 'file') {
-    const p = expand(t.path);
-    if (!p || !existsSync(p)) continue;
-    const text = readSafe(p);
-    if (text == null) continue;
-    const { fm } = parseFrontmatter(text);
-    skillEntries.push({
-      name: fm.name || t.tool,
-      tool: t.tool,
-      priority: t.p,
-      scope: existsSync(join(process.cwd(), t.path)) ? 'project' : 'user',
-      path: p,
-      desc: fm.description || text.slice(0, 200),
-      body: extractBody(text),
-      hash: contentHash(text),
-      category: categorize(fm.description || '', extractBody(text)),
-    });
-    counts[t.tool] = (counts[t.tool] ?? 0) + 1;
+    // 单文件配置：同时检查项目级（cwd 相对）与 user 级（HOME 相对），
+    // 避免把 `.github/copilot-instructions.md` 等误当作 home 目录下的文件。
+    const projectP = join(process.cwd(), t.path);
+    const userP = resolve(expand(t.path) ?? t.path);
+    const candidates = [];
+    if (existsSync(projectP)) candidates.push({ path: projectP, scope: 'project' });
+    if (existsSync(userP) && userP !== projectP) candidates.push({ path: userP, scope: 'user' });
+    if (candidates.length === 0) continue;
+    for (const c of candidates) {
+      const text = readSafe(c.path);
+      if (text == null) continue;
+      const { fm } = parseFrontmatter(text);
+      skillEntries.push({
+        name: fm.name || t.tool,
+        tool: t.tool,
+        priority: t.p,
+        scope: c.scope,
+        path: c.path,
+        desc: fm.description || text.slice(0, 200),
+        body: extractBody(text),
+        hash: contentHash(text),
+        category: categorize(fm.description || '', extractBody(text)),
+      });
+      counts[t.tool] = (counts[t.tool] ?? 0) + 1;
+    }
   } else if (t.type === 'nested') {
     const root = expand(t.path);
     const skillsDirs = root ? findDirsNamed(root, t.nestedDir, t.maxDirs ?? 400) : [];
