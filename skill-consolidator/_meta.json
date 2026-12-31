@@ -1,6 +1,6 @@
 {
   "ownerId": "alancouny",
   "slug": "skill-consolidator",
-  "version": "2.0.0",
-  "description": "吸星大法 / Skill Consolidator: scan and consolidate installed AI Agent skills; detect name collisions, functional overlaps and trigger conflicts; generate cleanup reports and categorized indexes."
+  "version": "2.1.0",
+  "description": "Read-only Agent Skills linter and conflict analyzer: scans installed skills and rules, flags spec errors, same-scope shadowing and trigger-collision candidates without exposing skill bodies."
 }
